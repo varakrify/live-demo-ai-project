@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventPass – Event Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">EP</span> EventPass</span>
+    <a class="btn btn-small" href="#register" id="header-register">Register</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div id="sample-notice" class="notice" role="note" hidden></div>
+    <div id="event-status" class="status-box" role="status" aria-live="polite">Loading event details…</div>
+  </div>
+
+  <section class="hero" id="event" hidden>
+    <div class="wrap">
+      <p class="eyebrow">Upcoming event</p>
+      <h1 id="event-name"></h1>
+      <p class="hero-desc" id="event-desc"></p>
+      <ul class="facts">
+        <li><span class="fact-label">Date</span><span id="event-date"></span></li>
+        <li><span class="fact-label">Venue</span><span id="event-venue"></span></li>
+      </ul>
+      <a class="btn" href="#register" id="register-now">Register Now</a>
+    </div>
+  </section>
+
+  <section class="wrap section" id="agenda-section" hidden aria-labelledby="agenda-title">
+    <h2 id="agenda-title">Agenda</h2>
+    <ol class="agenda" id="agenda"></ol>
+  </section>
+
+  <section class="wrap section" id="register" aria-labelledby="reg-title" hidden>
+    <div class="card" id="form-card">
+      <h2 id="reg-title">Register</h2>
+      <p class="muted">All fields are required.</p>
+      <div id="form-error" class="alert" role="alert" tabindex="-1" hidden></div>
+      <form id="reg-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+          <p class="err" id="name-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+          <p class="err" id="email-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-hint phone-err">
+          <p class="hint" id="phone-hint">10–15 digits, optional leading +</p>
+          <p class="err" id="phone-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-err">
+          <p class="err" id="company-err" aria-live="polite"></p>
+        </div>
+        <button class="btn btn-block" type="submit" id="submit-btn">Submit registration</button>
+      </form>
+    </div>
+
+    <div class="card confirm" id="confirm-card" hidden>
+      <div class="check" aria-hidden="true">✓</div>
+      <h2 id="confirm-title" tabindex="-1">You're registered!</h2>
+      <p>Thank you, <strong id="confirm-name"></strong>.</p>
+      <p class="muted">Your registration ID</p>
+      <p class="reg-id" id="confirm-id"></p>
+      <p class="muted">Please keep this ID for check-in.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">EventPass · Sprint 1 demo · Sample data only</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
