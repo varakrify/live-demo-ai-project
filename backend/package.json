@@ -1,0 +1,16 @@
+{
+  "name": "eventpass-backend",
+  "version": "1.0.0",
+  "description": "EventPass Sprint 1 backend (demo, fictional data only)",
+  "main": "src/server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/server.js",
+    "reset": "node db/seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.0"
+  }
+}
