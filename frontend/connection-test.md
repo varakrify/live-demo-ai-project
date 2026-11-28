@@ -1,0 +1,1 @@
+Ram frontend development integration verified.
